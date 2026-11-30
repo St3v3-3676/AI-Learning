@@ -39,5 +39,14 @@ def test_quiz_result_negative_marks_awarded(marks_awarded) -> None:
     with pytest.raises(ValueError):
         QuizResult(10, marks_awarded)
 
+@pytest.mark.parametrize("marks_awarded", [0,1,9,10])
+def test_quiz_result_marks_awarded(marks_awarded: int) -> None:
+    quiz_result: QuizResult = QuizResult(10, marks_awarded)
+
+    assert quiz_result.marks_awarded == marks_awarded
+
+def test_quiz_result_marks_awarded_one_more_than_total_marks_available() -> None:
+    with pytest.raises(ValueError):
+        QuizResult(10,11)
    
 
