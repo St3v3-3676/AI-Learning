@@ -33,6 +33,11 @@ def test_quiz_result_percentage_for_correct_percentage(total_marks_available: in
     quiz_result: QuizResult = QuizResult(total_marks_available,marks_awarded)
 
     assert quiz_result.percentage == pytest.approx(expected_percentage)
-    
+
+@pytest.mark.parametrize("marks_awarded", [-1,-5])
+def test_quiz_result_negative_marks_awarded(marks_awarded) -> None:
+    with pytest.raises(ValueError):
+        QuizResult(10, marks_awarded)
+
    
 

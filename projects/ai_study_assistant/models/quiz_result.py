@@ -14,6 +14,9 @@ class QuizResult:
         if marks_awarded > total_marks_available:
             raise ValueError("Awarded marks cannot be more that the total marks available")
 
+        if marks_awarded < 0:
+            raise ValueError("Marks awarded cannot be negative")
+
         self.marks_awarded = marks_awarded
 
     @property
