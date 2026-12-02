@@ -6,7 +6,7 @@ class QuizResult:
         if total_marks_available < 1:
             raise ValueError("Total quiz marks available cannot be less than 1")
 
-        self.total_marks_available = total_marks_available
+        self._total_marks_available = total_marks_available
 
         if type(marks_awarded) is not int:
             raise TypeError("Quiz marks awarded must be a whole number")
@@ -17,13 +17,19 @@ class QuizResult:
         if marks_awarded < 0:
             raise ValueError("Marks awarded cannot be negative")
 
-        self.marks_awarded = marks_awarded
+        self._marks_awarded = marks_awarded
 
     @property
     def percentage(self) -> float:
-        return self.marks_awarded / self.total_marks_available * 100
+        return self.marks_awarded / self._total_marks_available * 100
         
-    
+    @property
+    def marks_awarded(self) -> int:
+        return self._marks_awarded
+
+    @property
+    def total_marks_available(self) -> int:
+        return self._total_marks_available
         
 
         

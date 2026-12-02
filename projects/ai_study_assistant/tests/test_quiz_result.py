@@ -48,5 +48,19 @@ def test_quiz_result_marks_awarded(marks_awarded: int) -> None:
 def test_quiz_result_marks_awarded_one_more_than_total_marks_available() -> None:
     with pytest.raises(ValueError):
         QuizResult(10,11)
-   
+
+def test_quiz_result_setting_values_raises_attribute_error() -> None:
+    quiz_result: QuizResult = QuizResult(10,5)
+    with pytest.raises(AttributeError):
+        quiz_result.marks_awarded = 7
+
+    assert quiz_result.marks_awarded == 5
+        
+def test_quiz_result_total_and_percentage_stays_the_same_when_trying_to_update_total_marks_available() -> None:
+    quiz_result: QuizResult = QuizResult(10,5)
+    with pytest.raises(AttributeError):
+        quiz_result.total_marks_available = 20
+
+    assert quiz_result.total_marks_available == 10
+    assert quiz_result.percentage == 50.0
 
